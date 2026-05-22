@@ -1,0 +1,30 @@
+## Visual Studio & .NET GitIgnore
+
+# Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio temporary files & caches
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local Application Cache
+cache.json
+
+# Rider/JetBrains IDEs
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# OS specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,107 @@
+<Window x:Class="AegisPulse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AegisPulse - Process Threat Scanner" Height="700" Width="1100"
+        Background="{StaticResource BgDark}"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        Icon="/Resources/app_icon.png">
+    
+    <!-- Struttura della Dashboard -->
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1" Padding="0,0,0,20" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🛡️" FontSize="36" Margin="0,0,15,0"/>
+                    <TextBlock Text="AegisPulse Dashboard" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextMain}" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Button x:Name="ScanButton" Grid.Column="1" Style="{StaticResource PrimaryButton}" Click="ScanButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="BtnIcon" Text="⚡ " FontSize="16"/>
+                        <TextBlock x:Name="BtnText" Text="Avvia Scansione"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Stats Cards -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,20">
+            <!-- Totali -->
+            <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="12" Padding="20" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="PROCESSI" Foreground="{StaticResource TextMuted}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtTotal" Text="0" Foreground="{StaticResource TextMain}" FontSize="36" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Sicuri -->
+            <Border Background="#1010b981" BorderBrush="#3010b981" BorderThickness="1" CornerRadius="12" Padding="20" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="SICURI" Foreground="{StaticResource TextMuted}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtSafe" Text="0" Foreground="{StaticResource RiskSafe}" FontSize="36" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Sospetti -->
+            <Border Background="#10f59e0b" BorderBrush="#30f59e0b" BorderThickness="1" CornerRadius="12" Padding="20" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="SOSPETTI" Foreground="{StaticResource TextMuted}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtSusp" Text="0" Foreground="{StaticResource RiskSusp}" FontSize="36" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Minacce -->
+            <Border Background="#10ef4444" BorderBrush="#30ef4444" BorderThickness="1" CornerRadius="12" Padding="20" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="MINACCE" Foreground="{StaticResource TextMuted}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtMal" Text="0" Foreground="{StaticResource RiskMal}" FontSize="36" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Table -->
+        <Border Grid.Row="2" Background="{StaticResource CardBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="12" Padding="10">
+            <DataGrid x:Name="ProcessGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="80"/>
+                    <DataGridTemplateColumn Header="NOME PROCESSO" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProcessName}" FontWeight="SemiBold" ToolTip="{Binding FilePath}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="FIRMA DIGITALE" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SignatureStatusText}" Foreground="{Binding SignatureColorBrush}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="STATO" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding RiskBgBrush}" BorderBrush="{Binding RiskBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="10,2" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding RiskStatusText}" Foreground="{Binding RiskColorBrush}" FontWeight="SemiBold" FontSize="12"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>
